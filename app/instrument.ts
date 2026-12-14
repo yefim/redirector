@@ -1,10 +1,17 @@
+import { isIP } from 'node:net';
 import * as Sentry from '@sentry/node';
-import { nodeProfilingIntegration } from '@sentry/profiling-node';
 
 Sentry.init({
   dsn: 'https://051c550e13b724ba3af9f738b8d3190d@o4506380711952384.ingest.sentry.io/4506380712148992',
-  integrations: [nodeProfilingIntegration()],
-  tracesSampleRate: 1.0,
-  profileSessionSampleRate: 1.0,
-  profileLifecycle: 'trace',
+  tracesSampler({ name, attributes, inheritOrSampleWith }) {
+    // Fly also probes / using the machine's IP as the Host.
+    const host = attributes?.['net.host.name'];
+    if (
+      name === 'GET /healthcheck' ||
+      (name === 'GET /' && typeof host === 'string' && isIP(host))
+    ) {
+      return 0;
+    }
+    return inheritOrSampleWith(1);
+  },
 });

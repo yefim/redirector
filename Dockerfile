@@ -23,8 +23,7 @@ COPY --from=deps /app/node_modules /app/node_modules
 ADD package.json package-lock.json ./
 RUN npm prune --omit=dev
 
-# Catch missing native binaries before deploying the image.
-RUN node -e "require('@sentry/profiling-node')"
+# Catch a missing native SQLite binding before deploying the image.
 RUN node -e "new (require('@prisma/adapter-better-sqlite3').PrismaBetterSqlite3)({url:':memory:'}).connect().then(db => db.dispose())"
 
 # build app
@@ -54,4 +53,4 @@ COPY --from=build /app/build /app/build
 
 ADD . .
 
-CMD ["node", "./start.js"]
+CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && exec node ./build"]
