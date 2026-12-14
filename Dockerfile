@@ -53,4 +53,4 @@ COPY --from=build /app/build /app/build
 
 ADD . .
 
-CMD ["sh", "./start.sh"]
+CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && exec node ./build"]

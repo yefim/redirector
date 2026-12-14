@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "start": "sh ./start.sh",
+    "start": "prisma migrate deploy && node ./build",
     "setup": "npm install && cp .env.example .env && prisma migrate reset --force && prisma generate",
     "build": "prisma generate && tsc",
     "test": "npm run build && node --test test/*.test.cjs",
