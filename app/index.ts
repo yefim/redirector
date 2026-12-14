@@ -1,10 +1,8 @@
-import './instrument';
 import express from 'express';
 import { resolve } from 'node:path';
 import { getClientIp } from './client-ip';
 import { prisma } from './db';
 import { getDashboard, getFilters, groups, ranges } from './dashboard';
-import * as Sentry from '@sentry/node';
 
 const app = express();
 const port = process.env.PORT || 3333;
@@ -149,8 +147,6 @@ app.post('/edit', async (req, res) => {
     res.send('wrong password');
   }
 });
-
-Sentry.setupExpressErrorHandler(app);
 
 app.listen(port, () => {
   console.log(`Server listening on ${port}`);
