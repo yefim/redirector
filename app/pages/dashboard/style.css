@@ -114,7 +114,7 @@ article:nth-child(3) svg { color: #b26310; background: #fff1d8; }
 .chart { padding: 24px var(--pad) 20px; }
 .controls { color: var(--muted); font-size: 13px; }
 .segments { gap: 2px; background: #f2f5f3; padding: 3px; border-radius: 9px; }
-.segments a, .views button {
+.segments a {
   display: grid;
   place-items: center;
   padding: 0 14px;
@@ -124,9 +124,8 @@ article:nth-child(3) svg { color: #b26310; background: #fff1d8; }
   font-weight: 550;
   text-transform: capitalize;
 }
-.views button { padding: 0 8px; }
-.segments a:hover, .views button:hover { color: var(--green); background: #e9eeea; }
-.segments [aria-current=true], .views [aria-pressed=true] {
+.segments a:hover { color: var(--green); background: #e9eeea; }
+.segments [aria-current=true] {
   background: white;
   color: var(--green);
   border-color: var(--border);
@@ -170,9 +169,9 @@ meter::-webkit-meter-optimum-value { background: #159569; border-radius: 4px; }
   .metrics svg { width: 25px; height: 25px; padding: 5px; }
   .metrics p { font-size: 12px; margin-top: 8px; }
   .chart, .breakdown { margin-top: 14px; }
-  .controls { justify-content: space-between; gap: 4px; }
+  .segments { width: 100%; }
   .controls span, meter { display: none; }
-  .segments a { padding: 0 9px; }
+  .segments a { flex: 1; padding: 0 9px; }
   .plot { height: 235px; }
   .chart { padding-block: 18px 12px; }
   th, td { font-size: 13px; padding: 12px; }

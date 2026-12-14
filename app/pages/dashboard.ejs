@@ -103,18 +103,10 @@
                 <a href="?<%= url.toString() %>" aria-current="<%= unit === group %>"><%= unit %></a>
               <% } %>
             </nav>
-            <div class="segments views" role="group" aria-label="Chart type">
-              <button aria-label="Line chart" aria-pressed="true" value="line">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 14l4-5 4 3 6-7"/></svg>
-              </button>
-              <button aria-label="Bar chart" aria-pressed="false" value="bar">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>
-              </button>
-            </div>
           </div>
         </div>
         <div class="plot">
-          <canvas data-group="<%= group %>" role="img" aria-label="Visits by <%= group %>. Values listed in the breakdown below."></canvas>
+          <canvas data-group="<%= group %>" role="img" aria-label="Bar chart of visits by <%= group %>. Values listed in the breakdown below."></canvas>
           <% if (!total) { %><p class="empty">No visits in this timeframe</p><% } %>
         </div>
       </section>
