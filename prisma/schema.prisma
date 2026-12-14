@@ -34,4 +34,6 @@ model Hit {
   rawHeaders  String
   shortLink   ShortLink @relation(fields: [linkId], references: [linkId])
   linkId      String
+
+  @@index([linkId, createdAt])
 }

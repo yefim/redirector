@@ -3,6 +3,7 @@ import express from 'express';
 import { resolve } from 'node:path';
 import { getClientIp } from './client-ip';
 import { prisma } from './db';
+import { getDashboard, getFilters, groups, ranges } from './dashboard';
 import * as Sentry from '@sentry/node';
 
 const app = express();
@@ -77,6 +78,32 @@ app.get('/last/:count', async (req, res) => {
   });
 
   res.send(hits);
+});
+
+app.get('/dash/chart.js', (_req, res) => {
+  res.sendFile(resolve('node_modules/chart.js/dist/chart.umd.min.js'));
+});
+
+app.use('/dash/assets', express.static(resolve('app/pages/dashboard')));
+
+app.get('/dash', async (req, res) => {
+  const host = req.hostname;
+  const link = await prisma.shortLink.findUnique({
+    where: { host },
+    select: { linkId: true, createdAt: true },
+  });
+  const now = new Date();
+  const filters = getFilters(req.query, link?.createdAt ?? now, now);
+  if (!filters) {
+    return res.status(400).send('Invalid timeframe or grouping. <a href="/dash">Reset filters</a>');
+  }
+  const stats = await getDashboard(link?.linkId, filters);
+  if (req.query.download === 'csv') {
+    const rows = stats.buckets.map(b => [b.from, b.to, b.visits].join(','));
+    res.attachment(`visits-${filters.from}-${filters.to}-by-${filters.group}.csv`);
+    return res.send(['Start date (UTC),End date (UTC),Visits', ...rows].join('\r\n'));
+  }
+  res.render('dashboard', { host, filters, groups, ranges, ...stats });
 });
 
 app.get('/edit.css', (_req, res) => {
